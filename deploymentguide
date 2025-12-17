@@ -1,0 +1,494 @@
+DEPLOYMENT GUIDE
+================
+
+PROJECT TITLE: DML Project End-to-End Machine Learning Deployment
+
+============================================================
+1. INTRODUCTION
+============================================================
+The DML Project is a comprehensive Machine Learning project designed to demonstrate
+the complete lifecycle of a machine learning system. It covers data ingestion,
+preprocessing, feature engineering, model training, evaluation, deployment,
+monitoring, and explainability.
+
+Key Objectives:
+- Implement an end-to-end ML pipeline
+- Demonstrate MLOps best practices
+- Deploy model using FastAPI and Streamlit
+- Support containerized deployment using Docker and Docker Compose
+- Enable experiment tracking and explainability
+
+============================================================
+2. DEPENDENCIES
+============================================================
+
+Software Dependencies:
+- Python >= 3.8
+- Git
+- pip
+- Docker (optional)
+- Docker Compose (optional)
+
+Python Libraries:
+- numpy            : Numerical computations
+- pandas           : Data handling
+- scikit-learn     : Machine learning algorithms
+- mlflow           : Experiment tracking
+- fastapi          : REST API framework
+- uvicorn          : ASGI server
+- streamlit        : UI framework
+- shap             : Model explainability
+- dvc              : Data versioning (optional)
+
+All dependencies are listed in requirements.txt
+Dependencies play a critical role in ensuring consistent execution.
+Python provides flexibility and library support for ML workflows.
+FastAPI is chosen for its performance and automatic documentation.
+Streamlit simplifies UI development without frontend expertise.
+Docker ensures environment consistency across machines.
+SHAP enables model transparency, critical in sensitive domains.
+
+DEPENDENCY FLOW:
+
+System OS
+   |
+   v
+Python Runtime
+   |
+   v
+Virtual Environment
+   |
+   v
+Project Dependencies
+
+EXPLANATION:
+Dependencies are isolated to ensure reproducibility and avoid system-level conflicts.
+Dependencies play a critical role in ensuring consistent execution.
+Python provides flexibility and library support for ML workflows.
+FastAPI is chosen for its performance and automatic documentation.
+Streamlit simplifies UI development without frontend expertise.
+Docker ensures environment consistency across machines.
+SHAP enables model transparency, critical in sensitive domains.
+  
+  
+=====================================================================
+3. PROJECT STRUCTURE
+=====================================================================
+Project structure defines how responsibilities are separated across the system.
+A clean structure improves scalability, collaboration, and debugging.
+
+PROJECT STRUCTURE DIAGRAM:
+
+DML-Project
+│
+├── data/
+│   ├── raw_data.csv
+│   ├── processed_data.csv
+│
+├── deployment/
+│   ├── app.py
+│   ├── streamlit_app.py
+│   ├── shap_dashboard.py
+│
+├── docker/
+│   └── Dockerfile
+│
+├── models/
+│   └── trained_model.pkl
+│
+├── notebooks/
+│   └── experiments.ipynb
+│
+├── reports/
+│   └── drift_report.html
+│
+├── src/
+│   ├── preprocessing.py
+│   ├── training.py
+│   └── evaluation.py
+│
+├── workflows/
+│   └── pipeline.py
+│
+├── requirements.txt
+├── docker-compose.yml
+└── README.md
+
+  
+===================================================================== =====================================================================
+4. SYSTEM ARCHITECTURE
+=====================================================================
+
+ARCHITECTURE DIAGRAM:
+
+        +-------------+
+        |   Dataset   |
+        +-------------+
+                |
+                v
+        +-----------------+
+        | Preprocessing   |
+        +-----------------+
+                |
+                v
+        +-----------------+
+        | Feature Engg.   |
+        +-----------------+
+                |
+                v
+        +-----------------+
+        | Model Training  |
+        +-----------------+
+                |
+                v
+        +-----------------+
+        | Trained Model   |
+        +-----------------+
+            |         |
+            v         v
+     +-----------+  +-----------+
+     | FastAPI   |  | Streamlit |
+     +-----------+  +-----------+
+            |
+            v
+     Prediction Output
+
+EXPLANATION:
+This layered architecture ensures clean separation between data, model, and serving layers.
+The architecture follows a layered design separating data, model, and serving layers.
+Each layer communicates through well-defined interfaces, reducing coupling.
+The preprocessing layer ensures clean and standardized input data.
+The training layer focuses on algorithm selection, optimization, and evaluation.
+The serving layer ensures consistent inference using the trained model.
+Using both API and UI layers enables machine-to-machine and human interaction.
+
+=====================================================================
+    
+============================================================
+5. PIPELINE EXECUTION
+============================================================
+
+PIPELINE FLOW:
+
+Data Ingestion
+     |
+     v
+Data Cleaning
+     |
+     v
+Feature Engineering
+     |
+     v
+Model Training
+     |
+     v
+Model Evaluation
+     |
+     v
+Model Persistence
+
+Explanation:
+The pipeline is modular, ensuring each stage is independent. This improves
+maintainability, scalability, and reproducibility of experiments.
+This script orchestrates the ML workflow, ensuring consistent execution of all stages.
+The trained model is saved for reuse during deployment.
+  
+============================================================
+6. REPOSITORY SETUP
+============================================================
+
+Flowchart:
+
++--------+
+| Start  |
++--------+
+     |
+     v
++------------------+
+| Clone Repository |
++------------------+
+     |
+     v
++------------------+
+| Enter Project Dir|
++------------------+
+     |
+     v
++--------+
+|  End   |
++--------+
+
+Explanation:
+The repository is cloned locally to allow development, experimentation,
+and deployment. Proper directory navigation ensures correct execution
+of scripts and services.
+Cloning the repository creates a local working copy.
+Version control ensures traceability of changes.
+Developers can experiment locally without affecting others.
+Git also enables collaboration and rollback.
+
+  
+============================================================
+7. ENVIRONMENT SETUP
+============================================================
+
+Environment Setup Flow:
+
++--------+
+| Start  |
++--------+
+     |
+     v
++----------------+
+| Create venv    |
++----------------+
+     |
+     v
++----------------+
+| Activate venv  |
++----------------+
+     |
+     v
++----------------+
+| Install pkgs   |
++----------------+
+
+Explanation:
+Virtual environments isolate dependencies and prevent version conflicts.
+This ensures consistency across development and deployment environments.
+Virtual environments isolate dependencies, ensuring identical execution across machines.
+Virtual environments isolate dependencies.
+Isolation prevents library conflicts.
+Ensures same behavior across systems.
+Supports reproducibility
+  
+============================================================
+8. MODEL SERVING USING FASTAPI
+============================================================
+
+Architecture Diagram:
+
+Client
+  |
+  v
+FastAPI Server
+  |
+  v
+Trained Model
+  |
+  v
+Prediction Response (JSON)
+
+Flowchart:
+
+Start
+  |
+  v
+Load Trained Model
+  |
+  v
+Receive API Request
+  |
+  v
+Run Prediction
+  |
+  v
+Return JSON Response
+
+Explanation:
+FastAPI provides a high-performance API layer for serving ML models.
+The model is loaded once during startup, reducing latency and improving throughput.
+APIs enable integration.
+JSON responses standardize communication.
+Swagger simplifies testing.
+Low latency supports real-time inference.
+
+  
+============================================================
+9. MODEL TRAINING & EVALUATION
+=====================================================================
+
+TRAINING FLOW:
+
+Training Data
+     |
+     v
+Model Fit
+     |
+     v
+Validation
+     |
+     v
+Metric Computation
+     |
+     v
+Best Model Selection
+
+EXPLANATION:
+Evaluation ensures the selected model generalizes well to unseen data.
+Training uses historical data.
+Evaluation measures generalization.
+Metrics guide model selection.
+Model persistence enables reuse.
+  
+=====================================================================
+10. MODEL EXPLAINABILITY (SHAP)
+=====================================================================
+
+SHAP FLOW:
+
+Input Features
+      |
+      v
+SHAP Explainer
+      |
+      v
+Feature Contribution
+      |
+      v
+Visualization
+
+Explainability builds trust.
+Feature importance aids debugging.
+Supports regulatory compliance.
+Helps identify bias.
+
+=====================================================================
+11. MONITORING & DRIFT DETECTION
+=====================================================================
+
+MONITORING FLOW:
+
+Live Predictions
+      |
+      v
+Statistical Analysis
+      |
+      v
+Drift Detection
+      |
+      v
+Alert / Report
+
+Explanation:
+Models degrade over time.
+Monitoring detects changes.
+Drift impacts accuracy.
+Reports guide retraining.
+
+=====================================================================
+12. USER INTERFACE USING STREAMLIT
+=====================================================================
+
+FASTAPI FLOW:
+
+Client
+  |
+  v
+POST Request
+  |
+  v
+Input Validation
+  |
+  v
+Model Inference
+  |
+  v
+JSON Response
+
+COMMAND:
+uvicorn deployment.app:app --reload
+  
+Explanation:  
+UI improves accessibility.
+No frontend skills required.
+Rapid prototyping supported.
+User inputs are validated.
+
+=====================================================================
+  
+
+===================================================================== 
+13. DOCKER DEPLOYMENT
+=====================================================================
+
+DOCKER FLOW:
+
+Source Code
+     |
+     v
+Docker Build
+     |
+     v
+Docker Image
+     |
+     v
+Container Run
+     |
+     v
+Live Service
+
+Explanation:
+Containers ensure portability.
+Same image runs everywhere.
+Simplifies deployment.
+Reduces configuration issues.
+
+=====================================================================
+  
+
+============================================================
+14. DOCKER COMPOSE
+============================================================
+
+COMPOSE FLOW:
+
+API Service
+      |
+UI Service
+      |
+docker-compose.yml
+      |
+docker-compose up
+  
+To deploy multiple services together:
+docker-compose up -d
+
+To stop services:
+docker-compose down
+
+Explanation:
+Docker Compose orchestrates multiple containers such as API, UI,
+and monitoring services, ensuring consistent deployment.
+Compose manages services.
+Simplifies startup.
+Ensures coordination.
+Improves scalability.
+  
+============================================================
+15. CONTRIBUTORS 
+============================================================
+
+Diprajyoti Majumdar
+Divyansh Malik
+Patvir
+Vikas
+Ishita Sood
+
+============================================================
+16. AUTHORS
+============================================================
+
+Diprajyoti Majumdar
+Ishita Sood
+
+============================================================
+17. CONCLUSION
+============================================================
+
+This deployment guide demonstrates a complete end-to-end ML system.
+The project follows MLOps principles such as modularity, reproducibility,
+containerization, monitoring, and explainability, making it suitable for
+academic evaluation and real-world deployment.
+
+END OF DOCUMENT
